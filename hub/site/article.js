@@ -37,3 +37,18 @@ if (isGitHubPages) {
     if (event.target.closest('a[data-series-target]')) event.stopImmediatePropagation();
   }, true);
 }
+
+// Make the Midom wordmark a home-page link in native and exported pages.
+for (const brand of root.querySelectorAll('header .series-brand, footer .series-brand')) {
+  if (brand.querySelector('a')) continue;
+  const label = brand.textContent;
+  const match = label.match(/^\s*Midom\b/);
+  if (!match) continue;
+  const home = document.createElement('a');
+  home.href = 'https://midombot.com/';
+  home.textContent = 'Midom';
+  home.setAttribute('aria-label', 'Midom home page');
+  home.target = '_blank';
+  home.rel = 'noopener noreferrer';
+  brand.replaceChildren(home, document.createTextNode(label.slice(match[0].length)));
+}
