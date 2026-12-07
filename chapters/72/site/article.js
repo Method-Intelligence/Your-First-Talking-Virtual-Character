@@ -45,7 +45,7 @@ for (const brand of root.querySelectorAll('header .series-brand, footer .series-
   const match = label.match(/^\s*Midom\b/);
   if (!match) continue;
   const home = document.createElement('a');
-  home.href = 'https://midombot.com/';
+  home.href = 'https://midombot.com/b1/home';
   home.textContent = 'Midom';
   home.setAttribute('aria-label', 'Midom home page');
   home.target = '_blank';
